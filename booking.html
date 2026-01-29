@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Booking Form</title>
+</head>
+<body>
+<h2>Booking Form</h2>
+
+<form id="bookingForm" novalidate>
+    <label>Full Name *</label><br>
+    <input id="fullName" type="text"><div class="error" data-for="fullName"></div><br>
+
+    <label>Email *</label><br>
+    <input id="email" type="text"><div class="error" data-for="email"></div><br>
+
+    <label>Phone *</label><br>
+    <input id="phone" type="text"><div class="error" data-for="phone"></div><br>
+
+    <label>Date *</label><br>
+    <input id="date" type="date"><div class="error" data-for="date"></div><br>
+
+    <label>Service *</label><br>
+    <select id="service">
+        <option value="">-- Select --</option>
+        <option>Standard</option>
+        <option>Premium</option>
+    </select>
+    <div class="error" data-for="service"></div><br>
+
+    <button id="submitBtn" type="submit">Book</button>
+</form>
+
+<p id="success"></p>
+
+<script>
+    const form = document.getElementById("bookingForm");
+    const success = document.getElementById("success");
+    const fields = ["fullName","email","phone","date","service"];
+
+    function setError(id, msg){
+        const e = document.querySelector(`.error[data-for="${id}"]`);
+        if(e) e.textContent = msg || "";
+    }
+
+    function validate(){
+        let ok = true;
+        success.textContent = "";
+        fields.forEach(f => setError(f,""));
+
+        const fullName = document.getElementById("fullName").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const date = document.getElementById("date").value.trim();
+        const service = document.getElementById("service").value;
+
+        if(!fullName){ setError("fullName","Full Name is required"); ok=false; }
+        if(!email){ setError("email","Email is required"); ok=false; }
+        else if(!email.includes("@")){ setError("email","Email must contain @"); ok=false; }
+
+        if(!phone){ setError("phone","Phone is required"); ok=false; }
+        else{
+            const digits = phone.replace(/[^0-9]/g,"");
+            if(digits.length < 10 || digits.length > 15){
+                setError("phone","Phone must have 10-15 digits"); ok=false;
+            }
+        }
+
+        if(!date){ setError("date","Date is required"); ok=false; }
+        if(!service){ setError("service","Service is required"); ok=false; }
+
+        return ok;
+    }
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if(validate()){
+            success.textContent = "Booking successful";
+        }
+    });
+</script>
+</body>
+</html>
